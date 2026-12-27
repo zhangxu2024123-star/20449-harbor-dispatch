@@ -1,0 +1,89 @@
+{
+  "schema": 2,
+  "exportedBy": "little-heron-registry/2.3",
+  "exportedAt": "2026-12-28T05:40:00+08:00",
+  "harbor": {
+    "name": "Little Heron Harbor",
+    "code": "LHH",
+    "quay": "Quay 9"
+  },
+  "board": {
+    "serviceDate": "2026-12-28",
+    "tide": "High water 06:42 · 2.1 m · easing",
+    "notice": "Easterly swell. Puffin runs the short line until 10:00.",
+    "assignments": [
+      {
+        "id": "HD-2201",
+        "vessel": "Mistral",
+        "berth": "North Quay · 1",
+        "departure": "06:55",
+        "destination": "Gull Rock",
+        "passengers": 18,
+        "seats": 24,
+        "master": "S. Alder",
+        "status": "boarding",
+        "note": "Ramp down. All hands aboard."
+      },
+      {
+        "id": "HD-2202",
+        "vessel": "Petrel",
+        "berth": "North Quay · 2",
+        "departure": "07:20",
+        "destination": "Oystercatcher Shoal",
+        "passengers": 9,
+        "seats": 16,
+        "master": "M. Quill",
+        "status": "scheduled",
+        "note": "Standby at the head of the queue."
+      },
+      {
+        "id": "HD-2203",
+        "vessel": "Puffin",
+        "berth": "Fish Pier · A",
+        "departure": "07:45",
+        "destination": "Seal Rocks",
+        "passengers": 14,
+        "seats": 18,
+        "master": "E. Tarn",
+        "status": "held",
+        "note": "Held for the 07:30 swell reading."
+      },
+      {
+        "id": "HD-2204",
+        "vessel": "Mistral",
+        "berth": "North Quay · 1",
+        "departure": "08:30",
+        "destination": "Gull Rock",
+        "passengers": 22,
+        "seats": 24,
+        "master": "S. Alder",
+        "status": "scheduled",
+        "note": "Second run. Standby crew on the ramp."
+      },
+      {
+        "id": "HD-2205",
+        "vessel": "Petrel",
+        "berth": "North Quay · 2",
+        "departure": "09:05",
+        "destination": "Oystercatcher Shoal",
+        "passengers": 11,
+        "seats": 16,
+        "master": "M. Quill",
+        "status": "scheduled",
+        "note": "Mail sacks from the kiosk."
+      },
+      {
+        "id": "HD-2206",
+        "vessel": "Tern",
+        "berth": "Fish Pier · B",
+        "departure": "09:40",
+        "destination": "Gull Rock",
+        "passengers": 16,
+        "seats": 20,
+        "master": "J. Marlow",
+        "status": "scheduled",
+        "note": "Charter: Little Heron school group."
+      }
+    ]
+  }
+}

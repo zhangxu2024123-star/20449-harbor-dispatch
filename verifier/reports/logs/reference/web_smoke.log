@@ -1,0 +1,13 @@
+{
+  "browser": "msedge.exe",
+  "appPath": "/",
+  "title": "Harbor Dispatch",
+  "url": "http://127.0.0.1:53177/",
+  "screenshot": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\verifier\\reports\\web_smoke\\reference.png",
+  "screenshotBytes": 166414,
+  "semanticsText": "HARBOR DISPATCH | Little Heron Harbor | STAGING | Quay 9 board | Service day 2026-12-28 | Deployment | Shift | Device clock | DEVICE FALLBACK | Staging mirror · read-only rehearsal board | 6 | 90 | 1 | Departures | Seats booked | Held | DESK NOTICE | Easterly swell. Puffin runs the short line until 10:00. | Tide · High water 06:42 · 2.1 m · easing | All | Ahead | 06:55\nHD-2201\nMistral\nto Gull Rock\nNorth Quay · 1 · S. Alder\nBoarding\n18/24 seats 75% | 07:20\nHD-2202\nPetrel\nto Oystercatcher Shoal\nNorth Quay · 2 · M. Quill\nScheduled\n9/16 seats 56% | 07:45\nHD-2203\nPuffin\nto Seal Rocks\nFish Pier · A · E. Tarn\nHeld\n14/18 seats 78% | 08:30\nHD-2204\nMistral\nto Gull Rock\nNorth Quay · 1 · S. Alder\nScheduled\n22/24 seats 92% | 09:05\nHD-2205\nPetrel\nto Oystercatcher Shoal\nNorth Quay · 2 · M. Quill\nScheduled\n11/16 seats 69% | 09:40\nHD-2206\nTern\nto Gull Rock\nFish Pier · B · J. Marlow\nScheduled\n16/20 seats 80%",
+  "hadBootFailureText": false,
+  "hadBoardText": true,
+  "consoleErrors": [],
+  "exceptions": []
+}

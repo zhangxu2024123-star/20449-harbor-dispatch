@@ -1,0 +1,13 @@
+{
+  "browser": "msedge.exe",
+  "appPath": "/#/assignment/HD-2203",
+  "title": "Harbor Dispatch",
+  "url": "http://127.0.0.1:50182/#/assignment/HD-2203",
+  "screenshot": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\renders\\web\\reference_deeplink_HD-2203.png",
+  "screenshotBytes": 76660,
+  "semanticsText": "Back | Assignment HD-2203 | SAILING DETAIL | Held | Puffin | to Seal Rocks | 07:45 departure | Fish Pier · A | SAILING | Departure | 07:45 | Berth | Master | E. Tarn | Passengers | 14 of 18 seats | Status | DESK NOTE | Held for the 07:30 swell reading. | Back to board",
+  "hadBootFailureText": false,
+  "hadBoardText": false,
+  "consoleErrors": [],
+  "exceptions": []
+}

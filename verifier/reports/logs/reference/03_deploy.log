@@ -1,0 +1,28 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":25320,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":1,"time":5,"type":"allSuites"}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":6716}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":6718}
+{"test":{"id":3,"name":"D01 staging production boot reaches the dispatch board","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":24,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":6719}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7520}
+{"test":{"id":4,"name":"D02 staging environment badge, banner and harbor chrome","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":32,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":7520}
+{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7628}
+{"test":{"id":5,"name":"D03 deployment sheet shows staging gateway, build and schema","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":42,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":7628}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7871}
+{"test":{"id":6,"name":"D04 bundled staging board renders all six sailings and totals","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":55,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":7871}
+{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7955}
+{"test":{"id":7,"name":"D05 schema 2 board asset parses every field the registry publishes","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":84,"column":3,"url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":7955}
+{"testID":7,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7959}
+{"test":{"id":8,"name":"D08 handheld shift label answered over the platform channel","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":122,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":7960}
+{"testID":8,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8086}
+{"test":{"id":9,"name":"D09 no handheld handler still boots with the device fallback","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":137,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":8087}
+{"testID":9,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8190}
+{"test":{"id":10,"name":"D10 a null or blank handheld answer falls back to the device clock","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":150,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":8190}
+{"testID":10,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8261}
+{"test":{"id":11,"name":"D11 a platform error from the handheld still boots","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":159,"root_column":3,"root_url":"file:///C:/Users/ZhangXu/AppData/Local/Temp/verify_reference_20261227_233700/test/verifier_deploy_test.dart"},"type":"testStart","time":8262}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8335}
+{"success":true,"type":"done","time":8364}

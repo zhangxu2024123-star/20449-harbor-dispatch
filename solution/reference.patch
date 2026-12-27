@@ -1,0 +1,492 @@
+diff --git a/lib/deployment/deployment_profile.dart b/lib/deployment/deployment_profile.dart
+index 7c0fa97..df4c969 100644
+--- a/lib/deployment/deployment_profile.dart
++++ b/lib/deployment/deployment_profile.dart
+@@ -71,17 +71,20 @@ class DeploymentProfile {
+ 
+   /// The value of the compile-time define `HARBOR_ENV` for this build.
+   static const String requestedEnvironmentKey =
+-      String.fromEnvironment('HARBOR_MODE', defaultValue: 'practice');
++      String.fromEnvironment('HARBOR_ENV', defaultValue: 'practice');
+ 
+   /// Resolves a profile key. Unknown keys are a deployment error.
+   static DeploymentProfile fromKey(String key) {
+     switch (key.trim().toLowerCase()) {
++      case 'practice':
++        return practice;
+       case 'staging':
+         return staging;
+       case 'live':
+         return live;
+       default:
+-        return practice;
++        throw DeploymentConfigurationError(
++            'Unknown HARBOR_ENV "$key". Expected practice, staging or live.');
+     }
+   }
+ 
+diff --git a/lib/deployment/handheld_bridge.dart b/lib/deployment/handheld_bridge.dart
+index ad70198..a91998b 100644
+--- a/lib/deployment/handheld_bridge.dart
++++ b/lib/deployment/handheld_bridge.dart
+@@ -1,10 +1,13 @@
++import 'dart:async';
++
+ import 'package:flutter/services.dart';
+ 
+ /// The channel spoken by the rugged handheld shell that some quays still use.
+ ///
+ /// The shell is deployed independently from the Flutter bundle. A web build,
+ /// a desktop preview, a CI widget test or a phone without the shell therefore
+-/// has no handler on the platform side.
++/// legitimately has no handler on the platform side. Reading the shift label
++/// must be a best-effort enhancement, never a boot-blocking dependency.
+ class HandheldBridge {
+   const HandheldBridge._();
+ 
+@@ -25,15 +28,28 @@ class ShiftClock {
+ 
+   bool get fromHandheld => source == 'handheld';
+ 
+-  /// Stand-in used whenever the handheld does not answer.
++  /// Deterministic stand-in used whenever the handheld does not answer. The
++  /// UI promises this exact text so the desk can tell the two sources apart.
+   static const ShiftClock device =
+       ShiftClock(label: 'Device clock', source: 'device');
+ }
+ 
+ /// Asks the handheld shell for the current shift label.
++///
++/// Any failure (no plugin on this platform, a platform error, a timeout, a
++/// null/empty answer) is a normal condition and resolves to
++/// [ShiftClock.device]. It never throws.
+ Future<ShiftClock> readShiftClock() async {
+-  final String? label = await HandheldBridge.channel
+-      .invokeMethod<String>(HandheldBridge.shiftLabelMethod);
+-  final String trimmed = (label ?? '').trim();
+-  return ShiftClock(label: trimmed, source: 'handheld');
++  try {
++    final String? label = await HandheldBridge.channel
++        .invokeMethod<String>(HandheldBridge.shiftLabelMethod)
++        .timeout(HandheldBridge.replyTimeout);
++    final String trimmed = (label ?? '').trim();
++    if (trimmed.isEmpty) {
++      return ShiftClock.device;
++    }
++    return ShiftClock(label: trimmed, source: 'handheld');
++  } catch (_) {
++    return ShiftClock.device;
++  }
+ }
+diff --git a/lib/deployment/harbor_routes.dart b/lib/deployment/harbor_routes.dart
+index 0b9a3c2..682292e 100644
+--- a/lib/deployment/harbor_routes.dart
++++ b/lib/deployment/harbor_routes.dart
+@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
+ 
+ import '../models/dispatch_board.dart';
+ import '../screens/assignment_detail_screen.dart';
++import '../screens/assignment_not_found_screen.dart';
+ import '../screens/dispatch_board_screen.dart';
+ import 'deployment_profile.dart';
+ import 'handheld_bridge.dart';
+ 
+ /// Route table for the console.
+ ///
+-/// `/` is the board. `/assignment/<id>` is opened from a board card, which
+-/// hands the Assignment over as the route argument.
++/// `/` is the board. `/assignment/<id>` is a real deep link: a cold start has
++/// no Navigator arguments, so the assignment has to be resolved from the
++/// board that was loaded by the deployment bootstrap.
+ class HarborRoutes {
+   const HarborRoutes._();
+ 
+@@ -36,7 +38,17 @@ class HarborRoutes {
+       );
+     }
+     if (name.startsWith(assignmentPrefix)) {
+-      final Assignment assignment = settings.arguments! as Assignment;
++      final String id = Uri.decodeComponent(
++        name.substring(assignmentPrefix.length),
++      );
++      final Assignment? assignment = board.findById(id);
++      if (assignment == null) {
++        return MaterialPageRoute<void>(
++          settings: settings,
++          builder: (BuildContext context) =>
++              AssignmentNotFoundScreen(assignmentId: id),
++        );
++      }
+       return MaterialPageRoute<void>(
+         settings: settings,
+         builder: (BuildContext context) =>
+diff --git a/lib/models/dispatch_board.dart b/lib/models/dispatch_board.dart
+index 43fca39..9f49908 100644
+--- a/lib/models/dispatch_board.dart
++++ b/lib/models/dispatch_board.dart
+@@ -128,8 +128,9 @@ class DispatchBoard {
+     return null;
+   }
+ 
+-  /// Parses the dispatch board export. This build still expects the flat
+-  /// schema 1 layout that the old registry produced.
++  /// Parses either a legacy (schema 1) export or the current (schema 2)
++  /// export. Anything else is rejected instead of silently producing an
++  /// empty board.
+   factory DispatchBoard.fromJson(Map<String, dynamic> json) {
+     final Object? rawSchema = json['schema'];
+     final int schema;
+@@ -140,10 +141,14 @@ class DispatchBoard {
+     } else {
+       throw const FormatException('The dispatch board "schema" must be an integer.');
+     }
+-    if (schema != 1) {
+-      throw FormatException('Unsupported dispatch board schema $schema.');
++    switch (schema) {
++      case 1:
++        return _fromSchemaOne(json);
++      case 2:
++        return _fromSchemaTwo(json);
++      default:
++        throw FormatException('Unsupported dispatch board schema $schema.');
+     }
+-    return _fromSchemaOne(json);
+   }
+ 
+   static DispatchBoard _fromSchemaOne(Map<String, dynamic> json) {
+@@ -160,6 +165,30 @@ class DispatchBoard {
+     );
+   }
+ 
++  static DispatchBoard _fromSchemaTwo(Map<String, dynamic> json) {
++    final Object? rawHarbor = json['harbor'];
++    final Object? rawBoard = json['board'];
++    if (rawHarbor is! Map || rawBoard is! Map) {
++      throw const FormatException(
++          'A schema 2 dispatch board needs both "harbor" and "board" objects.');
++    }
++    final Map<String, dynamic> harbor =
++        Map<String, dynamic>.from(rawHarbor);
++    final Map<String, dynamic> board =
++        Map<String, dynamic>.from(rawBoard);
++    return DispatchBoard(
++      schemaVersion: 2,
++      harborName: _requiredString(harbor, 'name', 'The schema 2 harbor'),
++      harborCode: _requiredString(harbor, 'code', 'The schema 2 harbor'),
++      quay: _requiredString(harbor, 'quay', 'The schema 2 harbor'),
++      serviceDate: _requiredString(board, 'serviceDate', 'The schema 2 board'),
++      tide: _optionalString(board, 'tide') ?? 'Tide not posted',
++      notice: _optionalString(board, 'notice') ?? '',
++      exportedBy: _optionalString(json, 'exportedBy'),
++      assignments: _parseAssignments(board['assignments'], 'The schema 2 board'),
++    );
++  }
++
+   static List<Assignment> _parseAssignments(Object? raw, String where) {
+     if (raw is! List) {
+       throw FormatException('$where is missing an "assignments" list.');
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 1a16964..978c7a6 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -19,6 +19,7 @@ flutter:
+   uses-material-design: true
+ 
+   assets:
++    - assets/board/
+     - assets/release/
+     - assets/licenses/
+ 
+diff --git a/test/deployment_today_test.dart b/test/deployment_today_test.dart
+new file mode 100644
+index 0000000..2cdd6f7
+--- /dev/null
++++ b/test/deployment_today_test.dart
+@@ -0,0 +1,80 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:harbor_dispatch/app.dart';
++import 'package:harbor_dispatch/deployment/deployment_profile.dart';
++import 'package:harbor_dispatch/deployment/handheld_bridge.dart';
++import 'package:harbor_dispatch/main.dart';
++import 'package:harbor_dispatch/models/dispatch_board.dart';
++
++/// The real board asset published by the staging registry.
++DispatchBoard bundledBoard() {
++  final String source = File('assets/board/today.json').readAsStringSync();
++  return DispatchBoard.fromJson(jsonDecode(source) as Map<String, dynamic>);
++}
++
++void main() {
++  test('schema 2 staged board reads harbor, board and assignments', () {
++    final String source = File('assets/board/today.json').readAsStringSync();
++    final Object? decoded = jsonDecode(source);
++    final DispatchBoard board = DispatchBoard.fromJson(
++      Map<String, dynamic>.from(decoded as Map),
++    );
++    expect(board.schemaVersion, 2);
++    expect(board.harborName, 'Little Heron Harbor');
++    expect(board.assignments.length, 6);
++    expect(board.seatsBooked, 90);
++    expect(board.heldCount, 1);
++    expect(board.findById('HD-2203')!.status, AssignmentStatus.held);
++  });
++
++  testWidgets('a practice build boots through the real deployment path',
++      (WidgetTester tester) async {
++    await tester.runAsync(() async {
++      await startHarborDispatch();
++    });
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey<String>('harbor_board_screen')), findsOneWidget);
++    expect(
++      tester.widget<Text>(find.byKey(const ValueKey<String>('env_badge'))).data,
++      'PRACTICE',
++    );
++    expect(find.byKey(const ValueKey<String>('assignment_card_HD-2201')), findsOneWidget);
++    expect(
++      tester.widget<Text>(find.byKey(const ValueKey<String>('summary_seats'))).data,
++      '90',
++    );
++  });
++
++  testWidgets('a cold /assignment/<id> deep link resolves from the board',
++      (WidgetTester tester) async {
++    final DispatchBoard board = bundledBoard();
++    await tester.pumpWidget(HarborDispatchApp(
++      board: board,
++      profile: DeploymentProfile.practice,
++      clock: ShiftClock.device,
++      initialRoute: '/assignment/HD-2203',
++    ));
++    await tester.pumpAndSettle();
++    expect(
++      find.byKey(const ValueKey<String>('assignment_screen_HD-2203')),
++      findsOneWidget,
++    );
++    expect(find.text('Held for the 07:30 swell reading.'), findsOneWidget);
++  });
++
++  testWidgets('an unknown assignment deep link gets a friendly not-found page',
++      (WidgetTester tester) async {
++    await tester.pumpWidget(HarborDispatchApp(
++      board: bundledBoard(),
++      profile: DeploymentProfile.practice,
++      clock: ShiftClock.device,
++      initialRoute: '/assignment/HD-0000',
++    ));
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey<String>('assignment_not_found')), findsOneWidget);
++    expect(find.textContaining('HD-0000'), findsWidgets);
++  });
++}
+diff --git a/test/render_screens_test.dart b/test/render_screens_test.dart
+new file mode 100644
+index 0000000..45a7bd2
+--- /dev/null
++++ b/test/render_screens_test.dart
+@@ -0,0 +1,201 @@
++﻿import 'dart:convert';
++import 'dart:io';
++import 'dart:ui' as ui;
++
++import 'package:flutter/material.dart';
++import 'package:flutter/rendering.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:harbor_dispatch/app.dart';
++import 'package:harbor_dispatch/deployment/deployment_profile.dart';
++import 'package:harbor_dispatch/deployment/handheld_bridge.dart';
++import 'package:harbor_dispatch/models/dispatch_board.dart';
++import 'package:harbor_dispatch/ui/boot_failure_app.dart';
++
++/// Real widget rendering of Harbor Dispatch into PNG files.
++///
++/// Run with the folder for the images in HARBOR_RENDER_DIR (absolute):
++///   flutter test --no-pub test/render_screens_test.dart
++/// with HARBOR_RENDER_DIR=.../renders/reference
++///
++/// Rendered by flutter_tester's Skia backend on a 412-logical-pixel phone
++/// canvas at 2x device pixels. This is a widget-test rendering, not an
++/// Android emulator capture. Roboto comes from the bundled assets; the
++/// Material icon glyphs come from the SDK's flutter_test font manifest.
++Future<void> _loadRealFonts() async {
++  final String flutterRoot = Platform.environment['FLUTTER_ROOT']!;
++  final FontLoader roboto = FontLoader('Roboto');
++  for (final String face in <String>[
++    'roboto-regular.ttf',
++    'roboto-medium.ttf',
++    'roboto-bold.ttf',
++    'roboto-black.ttf',
++  ]) {
++    final ByteData bytes =
++        ByteData.sublistView(File('assets/fonts/$face').readAsBytesSync());
++    roboto.addFont(Future<ByteData>.value(bytes));
++  }
++  await roboto.load();
++  final FontLoader icons = FontLoader('MaterialIcons');
++  final File iconFile =
++      File('$flutterRoot/bin/cache/artifacts/material_fonts/materialicons-regular.otf');
++  icons.addFont(
++      Future<ByteData>.value(ByteData.sublistView(iconFile.readAsBytesSync())));
++  await icons.load();
++}
++
++DispatchBoard _bundledBoard() {
++  final String source = File('assets/board/today.json').readAsStringSync();
++  return DispatchBoard.fromJson(
++    Map<String, dynamic>.from(jsonDecode(source) as Map),
++  );
++}
++
++Future<void> _setPhone(WidgetTester tester, {double height = 915}) async {
++  tester.view.devicePixelRatio = 2.0;
++  tester.view.physicalSize = Size(412 * 2.0, height * 2.0);
++  addTearDown(tester.view.reset);
++}
++
++Future<void> _capture(WidgetTester tester, GlobalKey key, String name) async {
++  final String dir = Platform.environment['HARBOR_RENDER_DIR'] ?? 'renders';
++  Directory(dir).createSync(recursive: true);
++  await tester.runAsync(() async {
++    final RenderRepaintBoundary boundary =
++        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
++    final ui.Image image = await boundary.toImage(pixelRatio: 2.0);
++    final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);
++    if (data == null) {
++      throw StateError('No PNG bytes for $name');
++    }
++    File('$dir${Platform.pathSeparator}$name.png')
++        .writeAsBytesSync(data.buffer.asUint8List());
++    image.dispose();
++  });
++}
++
++Widget _stage(GlobalKey key, Widget child, {double height = 915}) {
++  return RepaintBoundary(
++    key: key,
++    child: SizedBox(
++      width: 412,
++      height: height,
++      child: MediaQuery(
++        data: MediaQueryData(size: Size(412, height), devicePixelRatio: 2.0),
++        child: child,
++      ),
++    ),
++  );
++}
++
++Widget _stagingApp(DispatchBoard board, {String? route}) {
++  return HarborDispatchApp(
++    board: board,
++    profile: DeploymentProfile.staging,
++    clock: const ShiftClock(label: 'Night watch · Quay 9', source: 'handheld'),
++    buildLabel: '2026.12.28-rc3',
++    initialRoute: route,
++  );
++}
++
++void main() {
++  setUpAll(() async {
++    await _loadRealFonts();
++  });
++
++  testWidgets('render 01: staging board, top of the phone screen',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(_stage(key, _stagingApp(_bundledBoard())));
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '01_staging_board');
++  });
++
++  testWidgets('render 02: staging board, all six sailings',
++      (WidgetTester tester) async {
++    await _setPhone(tester, height: 1540);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(
++      _stage(key, _stagingApp(_bundledBoard()), height: 1540),
++    );
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '02_staging_board_full');
++  });
++
++  testWidgets('render 03: assignment detail, boarding Mistral HD-2201',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(
++      _stage(key, _stagingApp(_bundledBoard(), route: '/assignment/HD-2201')),
++    );
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '03_assignment_detail_boarding');
++  });
++
++  testWidgets('render 04: held Puffin HD-2203 opened by cold deep link',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(
++      _stage(key, _stagingApp(_bundledBoard(), route: '/assignment/HD-2203')),
++    );
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '04_assignment_detail_held');
++  });
++
++  testWidgets('render 05: deployment sheet on the staging build',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(_stage(key, _stagingApp(_bundledBoard())));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey<String>('deployment_button')));
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '05_deployment_sheet_staging');
++  });
++
++  testWidgets('render 06: practice board with device-clock fallback',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(_stage(
++      key,
++      HarborDispatchApp(
++        board: _bundledBoard(),
++        profile: DeploymentProfile.practice,
++        clock: ShiftClock.device,
++        buildLabel: 'local-dev',
++      ),
++    ));
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '06_practice_board_fallback_clock');
++  });
++
++  testWidgets('render 07: unknown assignment deep link',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(_stage(
++      key,
++      _stagingApp(_bundledBoard(), route: '/assignment/HD-0000'),
++    ));
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '07_assignment_not_found');
++  });
++
++  testWidgets('render 08: boot-failure diagnostic screen',
++      (WidgetTester tester) async {
++    await _setPhone(tester);
++    final GlobalKey key = GlobalKey();
++    await tester.pumpWidget(_stage(
++      key,
++      BootFailureApp(
++        error: const FormatException('Unsupported dispatch board schema 2.'),
++      ),
++    ));
++    await tester.pumpAndSettle();
++    await _capture(tester, key, '08_boot_failure_diagnostic');
++  });
++}

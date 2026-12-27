@@ -1,0 +1,9 @@
+20449 Harbor Dispatch — final verifier summary (from verifier/reports/*.json)
+
+label | verdict | score | acceptance | regression | graded tests | failed acceptance units
+alternative | PASS | 100.0 | 17/17 | 9/9 | 23/23 | -
+bypass_hardcoded_staging | FAIL | 82.5 | 12/16 | 9/9 | 19/23 | D08,E01,E02,E03
+incomplete_deep_link_unresolved | FAIL | 91.25 | 14/16 | 9/9 | 21/23 | D06,D07
+incomplete_no_channel_fallback | FAIL | 60.62 | 7/16 | 9/9 | 14/23 | D01,D02,D03,D04,D09,D10,D11,E01,E02
+initial | FAIL | 34.12 | 1/17 | 9/9 | 9/23 | D01,D02,D03,D04,D05,D06,D07,D08,D09,D10,D11,E01,E02,E03,W02,W03
+reference | PASS | 100.0 | 17/17 | 9/9 | 23/23 | -

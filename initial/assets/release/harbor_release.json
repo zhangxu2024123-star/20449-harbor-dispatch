@@ -1,0 +1,8 @@
+{
+  "release": "harbor-dispatch-web",
+  "series": "quay-board-2",
+  "boardAsset": "assets/board/today.json",
+  "boardSchema": 2,
+  "buildEnvironmentDefine": "HARBOR_ENV",
+  "buildLabelDefine": "HARBOR_BUILD"
+}

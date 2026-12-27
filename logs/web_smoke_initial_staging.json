@@ -1,0 +1,15 @@
+{
+  "browser": "msedge.exe",
+  "appPath": "/",
+  "title": "Harbor Dispatch",
+  "url": "http://127.0.0.1:50308/",
+  "screenshot": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\renders\\web\\initial_staging_boot_failure.png",
+  "screenshotBytes": 80965,
+  "semanticsText": "HARBOR DISPATCH | BOOT STOPPED | This release could not start | Deployment assembly stopped before the dispatch board loaded. Send this diagnostic to the harbor systems desk before retrying with a new build. | DIAGNOSTIC | Unable to load asset: \"assets/board/today.json\". | The board is never shown from an unverified assembly.",
+  "hadBootFailureText": true,
+  "hadBoardText": false,
+  "consoleErrors": [
+    "Error while trying to load an asset: Flutter Web engine failed to fetch \"assets/assets/board/today.json\". HTTP request succeeded, but the server responded with HTTP status 404."
+  ],
+  "exceptions": []
+}

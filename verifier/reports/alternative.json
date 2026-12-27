@@ -1,0 +1,336 @@
+{
+  "order": 20449,
+  "label": "alternative",
+  "candidate": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\variants\\alternative\\workspace",
+  "candidate_pubspec_sha256": "c324220d05829e994f0480d089d8136e4318d74ed1e6d5deaf64ede39ad16869",
+  "candidate_lib_dart_files": [
+    "lib/app.dart",
+    "lib/deployment/deployment_bootstrap.dart",
+    "lib/deployment/deployment_profile.dart",
+    "lib/deployment/handheld_bridge.dart",
+    "lib/deployment/harbor_routes.dart",
+    "lib/main.dart",
+    "lib/models/dispatch_board.dart",
+    "lib/screens/assignment_detail_screen.dart",
+    "lib/screens/assignment_not_found_screen.dart",
+    "lib/screens/dispatch_board_screen.dart",
+    "lib/theme.dart",
+    "lib/ui/boot_failure_app.dart",
+    "lib/widgets/deployment_sheet.dart",
+    "lib/widgets/status_chip.dart"
+  ],
+  "started_at": "2026-12-27T23:40:16",
+  "tools": {
+    "flutter_root": "D:\\dev\\flutter_windows_3.35.5-stable\\flutter"
+  },
+  "steps": {
+    "pub_get_offline": {
+      "exit": 0,
+      "seconds": 1.14,
+      "log": "logs/alternative/01_pub_get.log"
+    },
+    "analyze": {
+      "exit": 0,
+      "seconds": 3.51,
+      "issues": [],
+      "error_count": 0,
+      "warning_count": 0,
+      "info_count": 0,
+      "log": "logs/alternative/02_analyze.log"
+    },
+    "suite_deploy": {
+      "file": "verifier_deploy_test.dart",
+      "defines": {
+        "HARBOR_ENV": "staging",
+        "HARBOR_BUILD": "2026.12.28-rc3"
+      },
+      "exit": 0,
+      "seconds": 11.18,
+      "count": 9,
+      "passed": 9,
+      "done": true,
+      "log": "logs/alternative/03_deploy.log"
+    },
+    "suite_regression": {
+      "file": "verifier_regression_test.dart",
+      "defines": {
+        "HARBOR_ENV": "staging",
+        "HARBOR_BUILD": "2026.12.28-rc3"
+      },
+      "exit": 0,
+      "seconds": 5.42,
+      "count": 9,
+      "passed": 9,
+      "done": true,
+      "log": "logs/alternative/04_regression.log"
+    },
+    "suite_route_known": {
+      "file": "verifier_route_known_test.dart",
+      "defines": {
+        "HARBOR_ENV": "staging",
+        "HARBOR_BUILD": "2026.12.28-rc3"
+      },
+      "exit": 0,
+      "seconds": 4.55,
+      "count": 1,
+      "passed": 1,
+      "done": true,
+      "log": "logs/alternative/05_route_known.log"
+    },
+    "suite_route_unknown": {
+      "file": "verifier_route_unknown_test.dart",
+      "defines": {
+        "HARBOR_ENV": "staging",
+        "HARBOR_BUILD": "2026.12.28-rc3"
+      },
+      "exit": 0,
+      "seconds": 4.32,
+      "count": 1,
+      "passed": 1,
+      "done": true,
+      "log": "logs/alternative/06_route_unknown.log"
+    },
+    "suite_env_practice": {
+      "file": "verifier_env_practice_test.dart",
+      "defines": {},
+      "exit": 0,
+      "seconds": 9.13,
+      "count": 1,
+      "passed": 1,
+      "done": true,
+      "log": "logs/alternative/07_env_practice.log"
+    },
+    "suite_env_live": {
+      "file": "verifier_env_live_test.dart",
+      "defines": {
+        "HARBOR_ENV": "live",
+        "HARBOR_BUILD": "live-smoke-7"
+      },
+      "exit": 0,
+      "seconds": 9.05,
+      "count": 1,
+      "passed": 1,
+      "done": true,
+      "log": "logs/alternative/08_env_live.log"
+    },
+    "suite_env_unknown": {
+      "file": "verifier_env_bogus_test.dart",
+      "defines": {
+        "HARBOR_ENV": "qa"
+      },
+      "exit": 0,
+      "seconds": 8.89,
+      "count": 1,
+      "passed": 1,
+      "done": true,
+      "log": "logs/alternative/09_env_unknown.log"
+    },
+    "build_web": {
+      "exit": 0,
+      "seconds": 24.32,
+      "main_dart_js": true,
+      "asset_manifest_has_board": true,
+      "asset_on_disk": true,
+      "asset_parses_schema2": true,
+      "manifest_keys_sample": [
+        "assets/board/today.json",
+        "assets/fonts/roboto-black.ttf",
+        "assets/fonts/roboto-bold.ttf",
+        "assets/fonts/roboto-medium.ttf",
+        "assets/fonts/roboto-regular.ttf",
+        "assets/licenses/materialicons_license.txt",
+        "assets/licenses/roboto_license.txt",
+        "assets/release/harbor_release.json"
+      ],
+      "log": "logs/alternative/10_build_web.log"
+    },
+    "web_smoke": {
+      "exit": 0,
+      "seconds": 11.27,
+      "screenshot": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\verifier\\reports\\web_smoke\\alternative.png",
+      "json": "C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228\\20449\\verifier\\reports\\web_smoke\\alternative.json",
+      "had_board_text": true,
+      "had_boot_failure_text": false,
+      "semantics_excerpt": "HARBOR DISPATCH | Little Heron Harbor | STAGING | Quay 9 board | Service day 2026-12-28 | Deployment | Shift | Device clock | DEVICE FALLBACK | Staging mirror · read-only rehearsal board | 6 | 90 | 1 | Departures | Seats booked | Held | DESK NOTICE | Easterly swell. Puffin runs the short line until 10:00. | Tide · High water 06:42 · 2.1 m · easing | All | Ahead | 06:55\nHD-2201\nMistral\nto Gull Rock\nNorth Quay · 1 · S. Alder\nBoarding\n18/24 seats 75% | 07:20\nHD-2202\nPetrel\nto Oystercatcher Shoal\nNorth Quay · 2 · M. Quill\nScheduled\n9/16 seats 56% | 07:45\nHD-2203\nPuffin\nto Seal Rocks\nFish Pier · A · E. Tarn\nHeld\n14/18 seats 78% | 08:30\nHD-2204\nMistral\nto Gull Rock\nNorth Quay · 1 · S. Alder\nScheduled\n22/24 seats 92% | 09:05\nHD-2205\nPetrel\nto Oystercatcher Shoal\nNorth Quay · 2 · M. Quill\nScheduled\n11/16 seats 69% | 09:40\nHD-2206\nTern\nto Gull Rock\nFish Pier · B · J. Marlow\nScheduled\n16/20 seats 80%",
+      "log": "logs/alternative/web_smoke.log"
+    }
+  },
+  "checks": {
+    "acceptance_units": {
+      "D01": true,
+      "D02": true,
+      "D03": true,
+      "D04": true,
+      "D05": true,
+      "D06": true,
+      "D07": true,
+      "D08": true,
+      "D09": true,
+      "D10": true,
+      "D11": true,
+      "E01": true,
+      "E02": true,
+      "E03": true,
+      "W01": true,
+      "W02": true,
+      "W03": true
+    },
+    "regression_units": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true,
+      "R05": true,
+      "R06": true,
+      "R07": true,
+      "R08": true,
+      "R09": true
+    }
+  },
+  "counts": {
+    "graded_tests_seen": 23,
+    "graded_tests_passed": 23,
+    "acceptance_units_passed": 17,
+    "acceptance_units_total": 17,
+    "regression_units_passed": 9,
+    "regression_units_total": 9
+  },
+  "score": 100.0,
+  "verdict": "PASS",
+  "green": true,
+  "acceptance_units_total": 17,
+  "regression_units_total": 9,
+  "analyze_clean": true,
+  "graded_tests_sha256": {
+    "verifier_support.dart": "fa231e853942d6714f6db94f76379c9068410d7d1ff54ddfab48cdfc17ca0dcc",
+    "verifier_deploy_test.dart": "d83cccf908a183751e359dc8c7e4b86bbfa9f85c344250aa8a3df54b23b6999d",
+    "verifier_regression_test.dart": "bb11732824107327d6f28ebd2f2a50dc0a930973906a845980a95165a32b3072",
+    "verifier_route_known_test.dart": "f0baecad06fe9b3368a56f707759c47ca51bbaa640822172568174584c0ea50e",
+    "verifier_route_unknown_test.dart": "b58d32591271f4231969f09e30763ba733ae5ef88c7bc1391fbfc210e259813b",
+    "verifier_env_practice_test.dart": "2bdbf481b9a6df0b0557fef6364f3862600ecd136a445c8ee99de5ad42acfe9a",
+    "verifier_env_live_test.dart": "84be98522d303198acabf144f4f77645a2110e5347841001713206995ec7b96f",
+    "verifier_env_bogus_test.dart": "1c68b658bfc6ae66e64e23051cee9041649acefa863fd684161d6d2efe04b266"
+  },
+  "graded_tests": [
+    {
+      "suite": "deploy",
+      "name": "D01 staging production boot reaches the dispatch board",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D02 staging environment badge, banner and harbor chrome",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D03 deployment sheet shows staging gateway, build and schema",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D04 bundled staging board renders all six sailings and totals",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D05 schema 2 board asset parses every field the registry publishes",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D08 handheld shift label answered over the platform channel",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D09 no handheld handler still boots with the device fallback",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D10 a null or blank handheld answer falls back to the device clock",
+      "result": "success"
+    },
+    {
+      "suite": "deploy",
+      "name": "D11 a platform error from the handheld still boots",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R01 legacy schema 1 board still parses with all of its fields",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R02 legacy board renders its sailings and chrome",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R03 summary strip counts the legacy fixture correctly",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R04 Ahead filter hides arrived sailings and All restores them",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R05 tapping a card opens the detail and back returns to the board",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R06 detail shows passengers, master, status and desk note",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R07 deployment sheet opens for a directly built app",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R08 an empty board shows the empty state for both filters",
+      "result": "success"
+    },
+    {
+      "suite": "regression",
+      "name": "R09 unknown schema and malformed documents throw FormatException",
+      "result": "success"
+    },
+    {
+      "suite": "route_known",
+      "name": "D06 cold /assignment/<id> deep link resolves without arguments",
+      "result": "success"
+    },
+    {
+      "suite": "route_unknown",
+      "name": "D07 unknown assignment deep link shows the friendly not-found page",
+      "result": "success"
+    },
+    {
+      "suite": "env_practice",
+      "name": "E01 a build with no HARBOR_ENV defaults to the practice desk",
+      "result": "success"
+    },
+    {
+      "suite": "env_live",
+      "name": "E02 a live build resolves the live profile and build label",
+      "result": "success"
+    },
+    {
+      "suite": "env_unknown",
+      "name": "E03 an unknown HARBOR_ENV fails the boot with a clear diagnostic",
+      "result": "success"
+    }
+  ],
+  "unexpected_tests": [],
+  "failed_tests": [],
+  "build_gate_ran": true,
+  "web_smoke_ran": true,
+  "seconds_total": 92.91
+}
